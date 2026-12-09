@@ -23,6 +23,7 @@ En `femtoRV/firmware/asm/Makefile`, el programa de prueba de RAM estaba comentad
 #OBJECTS = uart_full_demo.o
 OBJECTS = test_ram_load.o
 ```
+![Makefile actualizado](../img/makefile_ram.png)
 
 Luego se generó el archivo hexadecimal y se copió al directorio de simulación de Tiny Tapeout:
 
