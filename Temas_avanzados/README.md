@@ -1,9 +1,9 @@
-# Verficiación de la RAM SPI por Simulación
+# Verificación de la RAM SPI por Simulación
 
-Para validar la lectura y escritura de la memoria externa con el procesador FemtoRV32, se ajustó el testbench (`tt_um_femto_TB.v`) y se compiló el firmware de prueba de RAM.
+Para probar la lectura y escritura en la memoria externa (`FRAM_SPI`) usando el FemtoRV32, se modificó el testbench (`tt_um_femto_TB.v`) y se compiló el firmware de prueba de RAM.
 
-### 1. Configuración de señales en el Testbench
-Al reemplazar el modelo anterior por `FRAM_SPI`, inicialmente en GTKWave solo aparecían los arreglos internos de memoria (`mem[][]`). Para observar el tráfico físico del bus SPI, se agregaron explícitamente los pines de `flashram0` al bloque `$dumpvars` dentro de `tt_um_femto_TB.v`:
+### 1. Señales SPI en el Testbench
+Al cambiar el modelo de memoria por `FRAM_SPI`, en GTKWave al principio solo salían los registros internos (`mem[][]`). Para poder ver las señales físicas del bus SPI, se agregaron los pines de `flashram0` dentro del `$dumpvars` de `tt_um_femto_TB.v`:
 
 ```verilog
 $dumpvars(0, tt_um_femto_TB.flashram0.CSB,
@@ -12,47 +12,44 @@ $dumpvars(0, tt_um_femto_TB.flashram0.CSB,
              tt_um_femto_TB.flashram0.SO);
 ```
 
-Al correr la simulación, se confirmó actividad en la interfaz física: `CSB` conmuta en bajo durante las transacciones y se observan tramas de datos en `SI` y `SO`[cite: 3].
+Con esto ya se pudo ver en GTKWave que `CSB` bajaba durante las transacciones y que había datos moviéndose por `SI` y `SO`.
 
 ![Señales SPI en GTKWave](../img/senales_spi.png)
 
-### 2. Compilación del Firmware (`test_ram_load.S`)
-En `femtoRV/firmware/asm/Makefile`, el programa de prueba de RAM estaba comentado en favor de `uart_full_demo.o`[cite: 4]. Se habilitó `test_ram_load.o` y se recompiló el binario[cite: 4]:
+### 2. Compilación del firmware (`test_ram_load.S`)
+En `femtoRV/firmware/asm/Makefile` estaba activo el demo de UART y comentado el test de RAM. Se cambió para compilar `test_ram_load.o`:
 
 ```makefile
 #OBJECTS = uart_full_demo.o
 OBJECTS = test_ram_load.o
 ```
+
 ![Makefile actualizado](../img/makefile_ram.png)
 
-Luego se generó el archivo hexadecimal y se copió al directorio de simulación de Tiny Tapeout:
+Después se recompiló y se copió el `.hex` a la carpeta de simulación de Tiny Tapeout:
 
 ```bash
 make clean && make
 cp firmware_flash.hex ~/Escritorio/VLSI/tinytapeout/firmware_flash.hex
 ```
 
-
-
-### 3. Verificación de Escritura en Memoria (`mem[0..11]`)
-Revisando `test_ram_load.S`, el programa escribe 3 palabras de 32 bits (12 bytes en total, formato *little-endian*) a partir de la dirección base de la RAM SPI (`0x00010000`) correspondientes a la cadena `"Hello World\0"`[cite: 6]:
-* `0x6C6C6548` -> `"Hell"`
-* `0x6F57206F` -> `"o Wo"`
-* `0x00646C72` -> `"rld\0"`[cite: 6]
+### 3. Revisión de datos en memoria (`mem[0..11]`)
+Revisando `test_ram_load.S`, el programa escribe 3 palabras de 32 bits (12 bytes en *little-endian*) desde la dirección base `0x00010000` que forman `"Hello World\0"`:
+- `0x6C6C6548` -> `"Hell"`
+- `0x6F57206F` -> `"o Wo"`
+- `0x00646C72` -> `"rld\0"`
 
 ![Código ensamblador test_ram_load.S](../img/codigo_asm.png)
 
-Originalmente el testbench solo volcaba las posiciones `mem[16]` a `mem[65]`, por lo que no se reflejaban los datos escritos. Se modificó el ciclo `for` dentro de `ifdef SIM` en `tt_um_femto_TB.v` para inspeccionar desde el índice `0` hasta el `15`[cite: 7]:
+El problema era que el testbench solo guardaba desde `mem[16]` hasta `mem[65]`, entonces no se veía nada escrito. Se cambió el `for` dentro de `ifdef SIM` en `tt_um_femto_TB.v` para mirar las primeras 16 posiciones:
 
 ```verilog
 for(idx = 0; idx < 16; idx = idx + 1) $dumpvars(0, tt_um_femto_TB.flashram0.mem[idx]);
 ```
 
-Tras ejecutar `make sim` en Tiny Tapeout, se verificó en GTKWave que las posiciones `mem[0]` a `mem[11]` contienen exactamente los bytes esperados en hexadecimal (`48 65 6C 6C 6F 20 57 6F 72 6C 64 00`), confirmando el funcionamiento correcto de escritura y lectura en la RAM externa[cite: 8].
+Al correr `make sim` otra vez, en GTKWave aparecieron exactamente los bytes de `"Hello World\0"` en `mem[0]` a `mem[11]` (`48 65 6C 6C 6F 20 57 6F 72 6C 64 00`), comprobando que la escritura y lectura en la RAM externa funcionan bien.
 
 ![Contenido de memoria mem[0..11] en GTKWave](../img/memoria_gtkwave.png)
-
-
 
 
 # Implementación de Memoria OpenRAM de Dos Puertos en FemtoRV32 (`Temas_avanzados`)
