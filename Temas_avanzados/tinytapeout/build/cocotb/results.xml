@@ -1,0 +1,6 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796616034" />
+    <testcase name="execute_lui_from_cocotb_spi_flash" classname="test_tt_um_femto" file="/home/daniell/Desktop/TEMAS_AVANZADOS/RAM2P/tinytapeout/test_tt_um_femto.py" lineno="58" time="0.11476898193359375" sim_time_ns="14815.201" ratio_time="129087.15186279331" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,4 @@
+[2026-12-05 15:59:22.935364] WARNING: file globals.py: line 174: Failed to find coverage installation. This can be installed with pip3 install coverage
+
+[2026-12-05 15:59:23.224950] ERROR: file globals.py: line 606: Nonexistent technology module: sky130A
+

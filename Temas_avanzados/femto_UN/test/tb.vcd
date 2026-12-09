@@ -1,0 +1,524 @@
+$date
+	Sat Dec  5 16:35:51 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb $end
+$var wire 8 ! uio_oe [7:0] $end
+$var wire 8 " uio_out [7:0] $end
+$var wire 8 # uo_out [7:0] $end
+$var reg 1 $ clk $end
+$var reg 1 % ena $end
+$var reg 1 & rst_n $end
+$var reg 8 ' ui_in [7:0] $end
+$var reg 8 ( uio_in [7:0] $end
+$scope module user_project $end
+$var wire 1 $ clk $end
+$var wire 1 % ena $end
+$var wire 1 & rst_n $end
+$var wire 8 ) ui_in [7:0] $end
+$var wire 8 * uio_in [7:0] $end
+$var wire 8 + uio_oe [7:0] $end
+$var wire 8 , uio_out [7:0] $end
+$var wire 8 - uo_out [7:0] $end
+$var wire 1 . _unused $end
+$var reg 1 / resetn $end
+$scope module femto0 $end
+$var wire 1 0 RXD $end
+$var wire 1 $ clk $end
+$var wire 1 1 interrupt_request $end
+$var wire 1 2 rd $end
+$var wire 1 / resetn $end
+$var wire 1 3 spi_miso $end
+$var wire 1 4 spi_miso_ram $end
+$var wire 1 5 wr $end
+$var wire 32 6 uart_dout [31:0] $end
+$var wire 1 7 spi_ram_wbusy $end
+$var wire 1 8 spi_ram_rbusy $end
+$var wire 1 9 spi_mosi_ram $end
+$var wire 1 : spi_mosi $end
+$var wire 1 ; spi_cs_n_ram $end
+$var wire 1 < spi_cs_n $end
+$var wire 1 = spi_clk_ram $end
+$var wire 1 > spi_clk $end
+$var wire 4 ? mem_wmask [3:0] $end
+$var wire 32 @ mem_wdata [31:0] $end
+$var wire 1 A mem_rstrb $end
+$var wire 32 B mem_address [31:0] $end
+$var wire 1 C mapped_spi_flash_rbusy $end
+$var wire 32 D dpram_dout [31:0] $end
+$var wire 1 E TXD $end
+$var wire 32 F RAM_rdata [31:0] $end
+$var wire 1 G LEDS $end
+$var reg 7 H cs [6:0] $end
+$var reg 32 I mem_rdata [31:0] $end
+$scope module CPU $end
+$var wire 32 J CSR_read [31:0] $end
+$var wire 1 K LOAD_sign $end
+$var wire 32 L aluIn1 [31:0] $end
+$var wire 32 M aluOut [31:0] $end
+$var wire 1 $ clk $end
+$var wire 1 N funct3IsShift $end
+$var wire 1 O interrupt $end
+$var wire 1 P interrupt_accepted $end
+$var wire 1 1 interrupt_request $end
+$var wire 1 Q interrupt_return $end
+$var wire 1 R isALU $end
+$var wire 1 S isCSRwrite $end
+$var wire 1 T jumpToPCplusImm $end
+$var wire 1 U mem_rbusy $end
+$var wire 32 V mem_rdata [31:0] $end
+$var wire 1 W needToWait $end
+$var wire 1 X predicate $end
+$var wire 1 / reset $end
+$var wire 1 Y rf_read $end
+$var wire 1 Z rf_write $end
+$var wire 32 [ writeBackData [31:0] $end
+$var wire 1 \ sel_mtvec $end
+$var wire 1 ] sel_mstatus $end
+$var wire 1 ^ sel_mepc $end
+$var wire 1 _ sel_mcause $end
+$var wire 1 ` sel_cyclesh $end
+$var wire 1 a sel_cycles $end
+$var wire 32 b rs2_ram [31:0] $end
+$var wire 32 c rs2 [31:0] $end
+$var wire 32 d rs1_ram [31:0] $end
+$var wire 32 e rs1 [31:0] $end
+$var wire 5 f rdId [4:0] $end
+$var wire 32 g mem_wdata [31:0] $end
+$var wire 1 7 mem_wbusy $end
+$var wire 1 h mem_halfwordAccess $end
+$var wire 1 i mem_byteAccess $end
+$var wire 24 j loadstore_addr [23:0] $end
+$var wire 1 k isStore $end
+$var wire 1 l isSYSTEM $end
+$var wire 1 m isLoad $end
+$var wire 1 n isLUI $end
+$var wire 1 o isJALR $end
+$var wire 1 p isJAL $end
+$var wire 1 q isBranch $end
+$var wire 1 r isAUIPC $end
+$var wire 1 s isALUreg $end
+$var wire 1 t isALUimm $end
+$var wire 8 u funct3Is [7:0] $end
+$var wire 32 v aluPlus [31:0] $end
+$var wire 33 w aluMinus [32:0] $end
+$var wire 32 x aluIn2 [31:0] $end
+$var wire 1 y aluBusy $end
+$var wire 32 z Uimm [31:0] $end
+$var wire 32 { Simm [31:0] $end
+$var wire 4 | STORE_wmask [3:0] $end
+$var wire 24 } PCplusImm [23:0] $end
+$var wire 24 ~ PCplus4 [23:0] $end
+$var wire 24 !" PC_new [23:0] $end
+$var wire 1 "" LTU $end
+$var wire 1 #" LT $end
+$var wire 16 $" LOAD_halfword [15:0] $end
+$var wire 32 %" LOAD_data [31:0] $end
+$var wire 8 &" LOAD_byte [7:0] $end
+$var wire 32 '" Jimm [31:0] $end
+$var wire 32 (" Iimm [31:0] $end
+$var wire 1 )" EQ $end
+$var wire 32 *" CSR_write [31:0] $end
+$var wire 32 +" CSR_modifier [31:0] $end
+$var wire 32 ," Bimm [31:0] $end
+$var parameter 32 -" ADDR_WIDTH $end
+$var parameter 4 ." EXECUTE $end
+$var parameter 4 /" FETCH_INSTR $end
+$var parameter 30 0" NOP $end
+$var parameter 32 1" RESET_ADDR $end
+$var parameter 4 2" WAIT_ALU_OR_MEM $end
+$var parameter 4 3" WAIT_INSTR $end
+$var reg 24 4" PC [23:0] $end
+$var reg 32 5" aluReg [31:0] $end
+$var reg 5 6" aluShamt [4:0] $end
+$var reg 1 7" aluWr $end
+$var reg 64 8" cycles [63:0] $end
+$var reg 30 9" instr [31:2] $end
+$var reg 1 :" interrupt_request_sticky $end
+$var reg 1 ;" mcause $end
+$var reg 32 <" mem_addr [31:0] $end
+$var reg 1 A mem_rstrb $end
+$var reg 4 =" mem_wmask [3:0] $end
+$var reg 24 >" mepc [23:0] $end
+$var reg 1 ?" mstatus $end
+$var reg 24 @" mtvec [23:0] $end
+$var reg 1 A" rs1_zero $end
+$var reg 1 B" rs2_zero $end
+$var reg 4 C" state [3:0] $end
+$var reg 1 D" writeBack $end
+$scope module u_regfile $end
+$var wire 8 E" addr0 [7:0] $end
+$var wire 8 F" addr1 [7:0] $end
+$var wire 1 $ clk0 $end
+$var wire 1 $ clk1 $end
+$var wire 1 G" csb0 $end
+$var wire 1 H" csb1 $end
+$var wire 32 I" din0 [31:0] $end
+$var wire 1 J" web0 $end
+$var wire 4 K" wmask0 [3:0] $end
+$var parameter 32 L" ADDR_WIDTH $end
+$var parameter 32 M" DATA_WIDTH $end
+$var parameter 32 N" DELAY $end
+$var parameter 32 O" NUM_WMASKS $end
+$var parameter 40 P" RAM_DEPTH $end
+$var parameter 32 Q" T_HOLD $end
+$var parameter 32 R" VERBOSE $end
+$var reg 8 S" addr0_reg [7:0] $end
+$var reg 8 T" addr1_reg [7:0] $end
+$var reg 1 U" csb0_reg $end
+$var reg 1 V" csb1_reg $end
+$var reg 32 W" din0_reg [31:0] $end
+$var reg 32 X" dout0 [31:0] $end
+$var reg 32 Y" dout1 [31:0] $end
+$var reg 1 Z" web0_reg $end
+$var reg 4 [" wmask0_reg [3:0] $end
+$scope begin MEM_READ0 $end
+$upscope $end
+$scope begin MEM_READ1 $end
+$upscope $end
+$scope begin MEM_WRITE0 $end
+$upscope $end
+$upscope $end
+$upscope $end
+$scope module mapped_spi_flash $end
+$var wire 1 3 MISO $end
+$var wire 1 $ clk $end
+$var wire 1 / reset $end
+$var wire 1 \" rstrb $end
+$var wire 20 ]" word_address [19:0] $end
+$var wire 32 ^" rdata [31:0] $end
+$var wire 1 : MOSI $end
+$var parameter 3 _" RECEIVE $end
+$var parameter 3 `" SEND $end
+$var parameter 3 a" START $end
+$var parameter 3 b" WAIT_STRB $end
+$var parameter 32 c" divisor $end
+$var reg 1 > CLK $end
+$var reg 1 < CS_N $end
+$var reg 1 d" clk_div $end
+$var reg 1 e" clk_div_rise $end
+$var reg 32 f" cmd_addr [31:0] $end
+$var reg 6 g" div_counter [5:0] $end
+$var reg 1 C rbusy $end
+$var reg 6 h" rcv_bitcount [5:0] $end
+$var reg 32 i" rcv_data [31:0] $end
+$var reg 6 j" snd_bitcount [5:0] $end
+$var reg 3 k" state [2:0] $end
+$upscope $end
+$scope module mapped_spi_ram $end
+$var wire 1 4 MISO $end
+$var wire 1 $ clk $end
+$var wire 1 l" rd $end
+$var wire 32 m" rdata [31:0] $end
+$var wire 1 / reset $end
+$var wire 32 n" wdata [31:0] $end
+$var wire 16 o" word_address [15:0] $end
+$var wire 1 p" wr $end
+$var wire 1 9 MOSI $end
+$var parameter 3 q" RECEIVE $end
+$var parameter 3 r" SEND $end
+$var parameter 3 s" START $end
+$var parameter 3 t" WAIT_INST $end
+$var parameter 3 u" WAIT_SCLK $end
+$var parameter 32 v" divisor $end
+$var reg 1 = CLK $end
+$var reg 1 ; CS_N $end
+$var reg 1 w" clk_sample $end
+$var reg 1 x" clk_shift $end
+$var reg 64 y" cmd_addr [63:0] $end
+$var reg 6 z" div_counter [5:0] $end
+$var reg 1 {" edge_CLK $end
+$var reg 1 8 rbusy $end
+$var reg 6 |" rcv_bitcount [5:0] $end
+$var reg 32 }" rcv_data [31:0] $end
+$var reg 9 ~" snd_bitcount [8:0] $end
+$var reg 3 !# state [2:0] $end
+$var reg 1 7 wbusy $end
+$upscope $end
+$scope module per_uart $end
+$var wire 5 "# addr [4:0] $end
+$var wire 1 $ clk $end
+$var wire 1 ## cs $end
+$var wire 8 $# d_in [7:0] $end
+$var wire 1 %# rst $end
+$var wire 1 0 uart_rx $end
+$var wire 1 5 wr $end
+$var wire 1 E uart_tx $end
+$var wire 1 &# tx_busy $end
+$var wire 1 '# rx_error $end
+$var wire 8 (# rx_data [7:0] $end
+$var wire 1 )# rx_avail $end
+$var parameter 32 *# baud $end
+$var parameter 32 +# clk_freq $end
+$var reg 8 ,# d_in_uart [7:0] $end
+$var reg 32 -# d_out [31:0] $end
+$var reg 1 G ledout $end
+$var reg 2 .# s [1:0] $end
+$var reg 8 /# uart_ctrl [7:0] $end
+$scope module uart0 $end
+$var wire 1 $ clk $end
+$var wire 16 0# divisor_trunc [15:0] $end
+$var wire 1 %# reset $end
+$var wire 1 1# rx_ack $end
+$var wire 8 2# tx_data [7:0] $end
+$var wire 1 3# tx_wr $end
+$var wire 1 0 uart_rxd $end
+$var wire 1 4# enable16 $end
+$var parameter 32 5# baud $end
+$var parameter 32 6# divisor $end
+$var parameter 32 7# freq_hz $end
+$var reg 16 8# enable16_counter [15:0] $end
+$var reg 1 )# rx_avail $end
+$var reg 4 9# rx_bitcount [3:0] $end
+$var reg 1 :# rx_busy $end
+$var reg 4 ;# rx_count16 [3:0] $end
+$var reg 8 <# rx_data [7:0] $end
+$var reg 1 '# rx_error $end
+$var reg 10 =# rxd_reg [9:0] $end
+$var reg 4 ># tx_bitcount [3:0] $end
+$var reg 1 &# tx_busy $end
+$var reg 4 ?# tx_count16 [3:0] $end
+$var reg 8 @# txd_reg [7:0] $end
+$var reg 1 A# uart_rxd1 $end
+$var reg 1 B# uart_rxd2 $end
+$var reg 1 E uart_txd $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1100110111111110011000000 7#
+b1110 6#
+b11100001000000000 5#
+b1100110111111110011000000 +#
+b11100001000000000 *#
+b1010 v"
+b100 u"
+b1 t"
+b0 s"
+b10 r"
+b11 q"
+b10 c"
+b1 b"
+b0 a"
+b10 `"
+b11 _"
+b1 R"
+b1 Q"
+b100000000 P"
+b100 O"
+b11 N"
+b100000 M"
+b1000 L"
+b10 3"
+b1000 2"
+b0 1"
+b100 0"
+b1 /"
+b100 ."
+b11000 -"
+$end
+#0
+$dumpvars
+xB#
+xA#
+bx @#
+bx ?#
+bx >#
+bx =#
+bx <#
+bx ;#
+x:#
+bx 9#
+bx 8#
+x4#
+03#
+b0 2#
+01#
+b1101 0#
+b0 /#
+bx .#
+bx -#
+b0 ,#
+x)#
+bx (#
+x'#
+x&#
+x%#
+bx $#
+x##
+bx "#
+bx !#
+bx ~"
+bx }"
+bx |"
+x{"
+bx z"
+bx y"
+xx"
+xw"
+xp"
+bx o"
+bx n"
+bx m"
+xl"
+bx k"
+bx j"
+bx i"
+bx h"
+bx g"
+bx f"
+xe"
+xd"
+bx ^"
+bx ]"
+x\"
+bx ["
+xZ"
+bx Y"
+bx X"
+bx W"
+xV"
+xU"
+bx T"
+bx S"
+b1111 K"
+xJ"
+bx I"
+xH"
+xG"
+b0xxxxx F"
+b0xxxxx E"
+xD"
+bx C"
+xB"
+xA"
+bx @"
+x?"
+bx >"
+bx ="
+bx <"
+x;"
+x:"
+bx 9"
+bx 8"
+x7"
+bx 6"
+bx 5"
+bx 4"
+bx0 ,"
+bx +"
+bx *"
+x)"
+bx ("
+bx0 '"
+bx &"
+bx %"
+bx $"
+x#"
+x""
+bx !"
+bx ~
+bx }
+bx |
+bx {
+bx000000000000 z
+xy
+bx x
+bx w
+bx v
+bx u
+xt
+xs
+xr
+xq
+xp
+xo
+xn
+xm
+xl
+xk
+bx j
+xi
+xh
+bx g
+bx f
+bx e
+bx d
+bx c
+bx b
+xa
+x`
+x_
+x^
+x]
+x\
+bx [
+xZ
+xY
+xX
+xW
+bx V
+xU
+xT
+xS
+xR
+xQ
+xP
+xO
+xN
+bx M
+bx L
+xK
+bx J
+bx I
+bx H
+0G
+bx F
+xE
+bx D
+xC
+bx B
+xA
+bx @
+bx ?
+x>
+x=
+x<
+x;
+x:
+x9
+x8
+x7
+bx 6
+x5
+x4
+x3
+x2
+x1
+x0
+x/
+0.
+bx0xxxxxx -
+b0 ,
+b0 +
+bx *
+bx )
+bx (
+bx '
+x&
+x%
+x$
+bx0xxxxxx #
+b0 "
+b0 !
+$end
+#1000

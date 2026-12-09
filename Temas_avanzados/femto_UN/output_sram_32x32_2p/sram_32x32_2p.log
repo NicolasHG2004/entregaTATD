@@ -1,0 +1,39 @@
+[2026-12-05 15:58:39.587463] WARNING: file globals.py: line 174: Failed to find coverage installation. This can be installed with pip3 install coverage
+
+[2026-12-05 15:58:40.604193] |==============================================================================|
+[2026-12-05 15:58:40.604373] |=========                      OpenRAM v1.2.50                       =========|
+[2026-12-05 15:58:40.604422] |=========                                                            =========|
+[2026-12-05 15:58:40.604457] |=========               VLSI Design and Automation Lab               =========|
+[2026-12-05 15:58:40.604488] |=========        Computer Science and Engineering Department         =========|
+[2026-12-05 15:58:40.604517] |=========            University of California Santa Cruz             =========|
+[2026-12-05 15:58:40.604546] |=========                                                            =========|
+[2026-12-05 15:58:40.604580] |=========          Usage help: openram-user-group@ucsc.edu           =========|
+[2026-12-05 15:58:40.604647] |========= Development help: https://github.com/VLSIDA/OpenRAM/issues =========|
+[2026-12-05 15:58:40.604709] |=========                See LICENSE for license info                =========|
+[2026-12-05 15:58:40.604734] |==============================================================================|
+[2026-12-05 15:58:40.604768] ** Start: 12/05/2026 15:58:40
+[2026-12-05 15:58:40.604799] Technology: sky130
+[2026-12-05 15:58:40.604827] Total size: 1024 bits
+[2026-12-05 15:58:40.604858] Word size: 32
+Words: 32
+Banks: 1
+[2026-12-05 15:58:40.604887] RW ports: 2
+R-only ports: 0
+W-only ports: 0
+[2026-12-05 15:58:40.604914] DRC/LVS/PEX is only run on the top-level design to save run-time (inline_lvsdrc=True to do inline checking).
+[2026-12-05 15:58:40.604940] DRC/LVS/PEX is disabled (check_lvsdrc=True to enable).
+[2026-12-05 15:58:40.604965] Characterization is disabled (using analytical delay models) (analytical_delay=False to simulate).
+[2026-12-05 15:58:40.604993] Words per row: None
+[2026-12-05 15:58:40.605029] Output files are: 
+[2026-12-05 15:58:40.605057] /home/nicolas/Escritorio/VLSI/femto_UN/output_sram_32x32_2p/sram_32x32_2p.lvs
+[2026-12-05 15:58:40.605083] /home/nicolas/Escritorio/VLSI/femto_UN/output_sram_32x32_2p/sram_32x32_2p.sp
+[2026-12-05 15:58:40.605109] /home/nicolas/Escritorio/VLSI/femto_UN/output_sram_32x32_2p/sram_32x32_2p.v
+[2026-12-05 15:58:40.605134] /home/nicolas/Escritorio/VLSI/femto_UN/output_sram_32x32_2p/sram_32x32_2p.lib
+[2026-12-05 15:58:40.605159] /home/nicolas/Escritorio/VLSI/femto_UN/output_sram_32x32_2p/sram_32x32_2p.py
+[2026-12-05 15:58:40.605184] /home/nicolas/Escritorio/VLSI/femto_UN/output_sram_32x32_2p/sram_32x32_2p.html
+[2026-12-05 15:58:40.605209] /home/nicolas/Escritorio/VLSI/femto_UN/output_sram_32x32_2p/sram_32x32_2p.log
+[2026-12-05 15:58:40.605234] /home/nicolas/Escritorio/VLSI/femto_UN/output_sram_32x32_2p/sram_32x32_2p.lef
+[2026-12-05 15:58:40.605300] /home/nicolas/Escritorio/VLSI/femto_UN/output_sram_32x32_2p/sram_32x32_2p.gds
+[2026-12-05 15:58:40.648373] ERROR: file design.py: line 44: Custom cell pin names do not match spice file:
+['BL0', 'BR0', 'BL1', 'BR1', 'WL0', 'WL1', 'VDD', 'GND'] vs []
+
