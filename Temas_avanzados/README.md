@@ -31,7 +31,7 @@ make clean && make
 cp firmware_flash.hex ~/Escritorio/VLSI/tinytapeout/firmware_flash.hex
 ```
 
-![Makefile actualizado](../img/makefile_ram.png)
+
 
 ### 3. Verificación de Escritura en Memoria (`mem[0..11]`)
 Revisando `test_ram_load.S`, el programa escribe 3 palabras de 32 bits (12 bytes en total, formato *little-endian*) a partir de la dirección base de la RAM SPI (`0x00010000`) correspondientes a la cadena `"Hello World\0"`[cite: 6]:
